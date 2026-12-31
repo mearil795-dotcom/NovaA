@@ -18,6 +18,10 @@ public class NovaClient implements ClientModInitializer {
     private static final boolean[] enabled = {true, true, true, false, true, true};
     private static int selected = 0;
     private static KeyBinding menu, toggle, next;
+    private static final KeyBinding.Category NOVA_CATEGORY =
+    KeyBinding.Category.create(
+        net.minecraft.util.Identifier.of("novaclient", "controls")
+    );
     private static final Path CONFIG = Paths.get("config", "nova-client.properties");
 
     @Override public void onInitializeClient() {
