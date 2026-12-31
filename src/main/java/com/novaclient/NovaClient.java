@@ -22,9 +22,9 @@ public class NovaClient implements ClientModInitializer {
 
     @Override public void onInitializeClient() {
         load();
-        menu = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nova.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "category.nova"));
-        toggle = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nova.toggle", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_ENTER, "category.nova"));
-        next = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nova.next", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_DOWN, "category.nova"));
+        menu = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nova.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, NOVA_CATEGORY ));
+        toggle = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nova.toggle", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_ENTER, NOVA_CATEGORY ));
+        next = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nova.next", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_DOWN, NOVA_CATEGORY ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (menu.wasPressed()) { showMenu = !showMenu; }
             while (next.wasPressed()) { if (showMenu) selected = (selected + 1) % MODULES.length; }
